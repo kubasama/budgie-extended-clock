@@ -6,7 +6,7 @@ A clock for Budgie 10.10 in two parts that share settings:
   calendar, a sun graph (the sky over the hours around now), today's sun
   times, world clocks, and your alarms and timers. Every section can be
   switched off, reordered, and has its own options.
-- **Desktop Clock** Raven widget: a clock on your desktop with sunrise,
+- **Extended Clock** Raven widget: a clock on your desktop with sunrise,
   sunset, dawn, dusk, golden hour and day length.
 
 Use either, or both.
@@ -75,7 +75,7 @@ budgie-panel --replace & disown
 Then:
 
 - **Panel**: Budgie Desktop Settings → your panel → **+** → **Extended Clock**
-- **Desktop**: Budgie Desktop Settings → Raven → Widgets → **+** → **Desktop Clock**
+- **Desktop**: Budgie Desktop Settings → Raven → Widgets → **+** → **Extended Clock**
 
 Updates aren't automatic: check the Releases page for new versions.
 
@@ -114,7 +114,7 @@ sudo eopkg it solbuild && sudo solbuild init    # one time
 - Applet: Budgie Desktop Settings → your panel → Extended Clock
   (the same clock options as Budgie's own clock, popover sections, sun times,
   alarm sound and behaviour)
-- Desktop clock: Budgie Desktop Settings → Raven → Desktop Clock
+- Desktop clock: Budgie Desktop Settings → Raven → Widgets → Extended Clock
   (clock, sun rows, fonts and colours, monitors)
 
 Settings live in `~/.config/budgie-extended-clock/config.ini`, alarms in
@@ -128,7 +128,7 @@ Settings from Budgie Sun Clock are picked up automatically the first time.
 | `src/core` | everywhere | settings, alarms, sun maths, timing, D-Bus contract (no GTK) |
 | `src/ui` | everywhere | sun rows, icons, layout, bound settings grid, shared widget helpers |
 | `src/service` | `budgie-extended-clock` process | desktop clock windows, rings alarms |
-| `src/raven` | budgie-panel | Desktop Clock widget and its settings |
+| `src/raven` | budgie-panel | Extended Clock Raven widget and its settings |
 | `src/applet` | budgie-panel | panel clock, popover, applet settings |
 
 The applet and the widget start the service; it quits by itself when the

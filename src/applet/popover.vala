@@ -82,7 +82,7 @@ namespace ExtendedClock {
             tiles.can_focus = false;
             pack_start (tiles, false, false, 0);
 
-            hint = Ui.placeholder ("Set a location in the settings to see sun times", 12);
+            hint = Ui.placeholder ("Set your location in the Extended Clock applet settings to see sun times", 12);
             hint.no_show_all = true;
             pack_start (hint, false, false, 0);
 

@@ -3,10 +3,11 @@
 /* The applet's page in Budgie Desktop Settings → Panel.
  *
  *   Clock options, as in Budgie's own clock applet
+ *   Location: Latitude, Longitude
  *   Menu
  *     [✓] Calendar          ▸  ↑ ↓
  *     [✓] Sun graph         ▾  ↑ ↓
- *          Hours shown, Latitude, Longitude
+ *          Hours shown
  *     ...
  *
  * Each menu section folds its own options away; they grey out while the
@@ -41,6 +42,13 @@ namespace ExtendedClock {
                                    BindingFlags.SYNC_CREATE | BindingFlags.INVERT_BOOLEAN);
             cfg.bind_property ("panel-use-custom-format", fmt, "sensitive", BindingFlags.SYNC_CREATE);
             cfg.bind_property ("panel-use-custom-timezone", tz, "sensitive", BindingFlags.SYNC_CREATE);
+
+            /* always visible: the applet may be installed without the Raven widget */
+            var place = new Gtk.Label ("Location");
+            place.xalign = 0;
+            place.margin_top = 8;
+            g.wide (place);
+            g.location_rows ();
 
             var title = new Gtk.Label ("Dropdown menu");
             title.xalign = 0;
@@ -216,13 +224,11 @@ namespace ExtendedClock {
         private Gtk.Widget graph_options () {
             var g = small_grid ();
             g.int_choice_row ("Hours shown", "graph-hours", { 12, 24, 48 }, { "12 hours", "24 hours", "48 hours" });
-            g.location_rows ();
             return g;
         }
 
         private Gtk.Widget sun_options () {
             var g = small_grid ();
-            g.location_rows ();
             g.twilight_row ("Dawn / dusk", "menu-twilight");
             g.switch_row ("Golden hour", "menu-golden-hour");
             g.switch_row ("Day length", "menu-day-length");
