@@ -43,7 +43,7 @@ namespace ExtendedClock {
             icon.margin_start = 12;
             icon.margin_end = 10;
             header.add (icon);
-            header.add (new Gtk.Label ("Desktop Clock"));
+            header.add (new Gtk.Label ("Extended Clock"));
 
             bool expanded = settings != null ? settings.get_boolean ("expanded") : true;
             var expander = new Gtk.Button.from_icon_name (Ui.fold_icon (expanded), Gtk.IconSize.MENU);
@@ -82,7 +82,7 @@ namespace ExtendedClock {
             rows.apply_style (Layout.attrs (null), Layout.icon_px (pt) + 2, false, Gtk.Align.START);
             inner.add (rows);
 
-            place_hint = Ui.placeholder ("Set your location in Budgie Desktop Settings → Raven → Desktop Clock.", 0);
+            place_hint = Ui.placeholder ("Set your location in Budgie Desktop Settings → Raven → Widgets → Extended Clock → Sun.", 0);
             place_hint.xalign = 0;
             place_hint.max_width_chars = 30;
             inner.add (place_hint);

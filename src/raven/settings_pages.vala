@@ -81,21 +81,22 @@ namespace ExtendedClock {
         }
 
         private Gtk.Widget build_sun_page () {
+            /* none of this depends on show-sun: the Raven widget uses it
+             * even when the desktop clock shows no sun rows */
             var g = new PrefsGrid (cfg);
-            Gtk.Widget[] needs_sun = {};
+
+            g.section ("Location");
+            g.location_rows ();
 
             g.section ("Sunrise / sunset");
             g.switch_row ("Show on the desktop", "show-sun", IconKind.SUN);
-            foreach (var w in g.location_rows ()) needs_sun += w;
 
             g.section ("Extra rows");
-            needs_sun += g.twilight_row ("Dawn / dusk", "twilight", IconKind.DAWN);
-            needs_sun += g.switch_row ("Golden hour (ends / starts)", "show-golden-hour", IconKind.GOLDEN);
-            needs_sun += g.switch_row ("Day length", "show-day-length", IconKind.DAY_LENGTH);
+            g.twilight_row ("Dawn / dusk", "twilight", IconKind.DAWN);
+            g.switch_row ("Golden hour (ends / starts)", "show-golden-hour", IconKind.GOLDEN);
+            g.switch_row ("Day length", "show-day-length", IconKind.DAY_LENGTH);
             g.hint ("Morning on the left, evening on the right. Civil dusk is when it's really " +
                     "dark enough for lights; astronomical is full night.");
-
-            foreach (var w in needs_sun) cfg.bind_property ("show-sun", w, "sensitive", BindingFlags.SYNC_CREATE);
             return g;
         }
 

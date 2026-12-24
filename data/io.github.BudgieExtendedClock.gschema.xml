@@ -4,7 +4,7 @@
     <key type="b" name="expanded">
       <default>true</default>
       <summary>Expanded</summary>
-      <description>Whether the Desktop Clock widget is expanded in Raven.</description>
+      <description>Whether the Extended Clock widget is expanded in Raven.</description>
     </key>
   </schema>
 </schemalist>
