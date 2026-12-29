@@ -133,7 +133,7 @@ namespace ExtendedClock {
             if (seconds_label.visible)
                 set_if_changed (seconds_label, now.format ("<big>%S</big>") ?? "");
 
-            event_box.tooltip_text = now.format (Config.DEFAULT_DATE_FORMAT);
+            event_box.tooltip_text = Fmt.long_date (now);
         }
 
         private void update_bell () {
@@ -144,7 +144,7 @@ namespace ExtendedClock {
 
             var next = store.next_ring (new DateTime.now_local ());
             bell.tooltip_text = next != null
-                ? "Next alarm: %s %s".printf (next.format ("%a"), Fmt.time (next, cfg.use_24h)) : null;
+                ? _("Next alarm: %s %s").printf (next.format ("%a"), Fmt.time (next, cfg.use_24h)) : null;
         }
 
         public override void update_popovers (Budgie.PopoverManager? manager) {
@@ -158,8 +158,13 @@ namespace ExtendedClock {
     }
 }
 
+/* data/ExtendedClockApplet.plugin.in's Description, listed here because xgettext
+ * can't read .plugin files. Keep the two the same or the translation is lost. */
+public const string EXTENDED_CLOCK_APPLET_DESCRIPTION = N_("Panel clock with calendar, sun times, alarms and timers");
+
 [ModuleInit]
 public void peas_register_types (TypeModule module) {
+    ExtendedClock.I18n.init ();
     var objmodule = module as Peas.ObjectModule;
     objmodule.register_extension_type (typeof (Budgie.Plugin), typeof (ExtendedClock.AppletPlugin));
 }

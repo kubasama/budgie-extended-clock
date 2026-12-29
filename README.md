@@ -6,10 +6,11 @@ A clock for Budgie 10.10 in two parts that share settings:
   calendar, a sun graph (the sky over the hours around now), today's sun
   times, world clocks, and your alarms and timers. Every section can be
   switched off, reordered, and has its own options.
-- **Extended Clock** Raven widget: a clock on your desktop with sunrise,
-  sunset, dawn, dusk, golden hour and day length.
+- **Extended Clock** Raven widget: the sun graph and today's sun times in
+  Raven, and a clock on your desktop with sunrise, sunset, dawn, dusk, golden
+  hour and day length. Show it in Raven, on the desktop, or both.
 
-Use either, or both.
+Use either, or both. In English, French, German, Italian, Polish and Spanish.
 
 <p align="center">
   <img src="docs/screenshots/panel-menu.png" width="370" alt="Panel menu with calendar, sun graph, sun times, world clocks and alarms">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/panel-menu-12h.png" width="370" alt="Panel menu in 12-hour time with some sections switched off">
@@ -38,6 +39,7 @@ Use either, or both.
 ## Desktop clock
 
 - Add the widget in Raven and the clock appears; remove it and it goes away
+- **Show in Raven** and **Show on the desktop** switch each place on or off
 - Per-monitor on/off, position (drag it on a preview) and size
 - Separate fonts and colours for the time and the date
 - Click-through; sits above the wallpaper and below windows
@@ -49,7 +51,7 @@ Sun times are worked out locally from your latitude and longitude. No network ne
 Budgie 10.10 or newer on Wayland (labwc or another compositor with
 wlr-layer-shell, for the desktop clock).
 
-Build dependencies: `meson`, `vala`, and development files for `gtk+-3.0`,
+Build dependencies: `meson` (0.60+), `vala`, `gettext`, and development files for `gtk+-3.0`,
 `gtk-layer-shell-0`, `gstreamer-1.0`, `budgie-3.0`, `budgie-raven-plugin-3.0`
 and `libpeas-2`.
 
@@ -109,13 +111,48 @@ sudo eopkg it solbuild && sudo solbuild init    # one time
 ./packaging/make-eopkg.sh
 ```
 
+## Packaging
+
+One source, three packages. Build it once with everything on, then install
+each part by its Meson tag (or split the files by path):
+
+| Package | `meson install --tags` | Files |
+|---|---|---|
+| `budgie-extended-clock-common` | `common,i18n` | `<libdir>/budgie-extended-clock/`, `<libexecdir>/budgie-extended-clock`, the gschema, icons, translations |
+| `budgie-extended-clock-applet` | `applet` | `<libdir>/budgie-desktop/plugins/budgie-extended-clock/` |
+| `budgie-extended-clock-raven` | `raven` | `<libdir>/budgie-desktop/raven-plugins/budgie-extended-clock/` |
+
+```sh
+meson setup build --prefix=/usr
+ninja -C build
+DESTDIR=pkg/common meson install -C build --tags common,i18n
+DESTDIR=pkg/applet meson install -C build --tags applet
+DESTDIR=pkg/raven  meson install -C build --tags raven
+```
+
+- The applet and the widget each need `-common`, at **exactly the same
+  version**: its library is private and has no stable ABI. They don't need
+  each other.
+- `-common` also needs GStreamer's base plugins and a sound theme
+  (`sound-theme-freedesktop`) for alarms.
+- To ship only one of them, `-Dapplet=false` or `-Draven=false` leaves the
+  other out of the build, along with its Budgie dependency.
+
+## Translating
+
+Copy `po/budgie-extended-clock.pot` to `po/<lang>.po`, translate it, add the
+language code to `po/LINGUAS` and open a pull request. The current
+translations are a first pass, so corrections from native speakers are welcome.
+After changing strings, run `ninja -C build budgie-extended-clock-update-po`.
+
 ## Settings
 
 - Applet: Budgie Desktop Settings → your panel → Extended Clock
   (the same clock options as Budgie's own clock, popover sections, sun times,
   alarm sound and behaviour)
-- Desktop clock: Budgie Desktop Settings → Raven → Widgets → Extended Clock
-  (clock, sun rows, fonts and colours, monitors)
+- Raven widget and desktop clock: Budgie Desktop Settings → Raven → Widgets →
+  Extended Clock (where to show it, location and sun times on the first tab;
+  then the desktop clock's own options, fonts and colours, monitors)
 
 Settings live in `~/.config/budgie-extended-clock/config.ini`, alarms in
 `alarms.ini` next to it. Both are plain INI files; edits by hand apply live.
@@ -126,7 +163,7 @@ Settings from Budgie Sun Clock are picked up automatically the first time.
 | Part | Where it runs | What it does |
 |---|---|---|
 | `src/core` | everywhere | settings, alarms, sun maths, timing, D-Bus contract (no GTK) |
-| `src/ui` | everywhere | sun rows, icons, layout, bound settings grid, shared widget helpers |
+| `src/ui` | everywhere | sun graph, sun rows, icons, layout, bound settings grid, shared widget helpers |
 | `src/service` | `budgie-extended-clock` process | desktop clock windows, rings alarms |
 | `src/raven` | budgie-panel | Extended Clock Raven widget and its settings |
 | `src/applet` | budgie-panel | panel clock, popover, applet settings |

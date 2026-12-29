@@ -52,16 +52,19 @@ namespace ExtendedClock {
             return string.joinv (";", parts);
         }
 
+        /* seconds ahead of local time at `now`; 0 for an unknown zone */
+        public int offset_seconds (DateTime now) {
+            var tz = time_zone ();
+            if (tz == null) return 0;
+            return (int) ((now.to_timezone (tz).get_utc_offset () - now.get_utc_offset ()) / TimeSpan.SECOND);
+        }
+
         /* "+6h", "−1h", "+5h 30m", "same time" against local time at `now` */
         public string offset_text (DateTime now) {
-            var tz = time_zone ();
-            if (tz == null) return "unknown zone";
-            int64 diff = now.to_timezone (tz).get_utc_offset () / TimeSpan.SECOND - now.get_utc_offset () / TimeSpan.SECOND;
-            if (diff == 0) return "same time";
-            var sign = diff > 0 ? "+" : "−";
-            diff = diff.abs ();
-            int64 h = diff / 3600, m = (diff % 3600) / 60;
-            return m == 0 ? "%s%lldh".printf (sign, h) : "%s%lldh %lldm".printf (sign, h, m);
+            if (time_zone () == null) return _("unknown zone");
+            int diff = offset_seconds (now);
+            if (diff == 0) return _("same time");
+            return (diff > 0 ? "+" : "−") + Fmt.short_hm (diff.abs () / 60);
         }
     }
 

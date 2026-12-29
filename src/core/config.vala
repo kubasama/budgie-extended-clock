@@ -69,8 +69,16 @@ namespace ExtendedClock {
         [Description (nick = "sun")] public bool show_golden_hour { get; set; default = false; }
         [Description (nick = "sun")] public bool show_day_length { get; set; default = false; }
 
-        /* the desktop clock: on while the Raven widget is added */
+        /* on while the Raven widget is added; set by the widget, not the user */
         [Description (nick = "desktop")] public bool desktop_enabled { get; set; default = false; }
+        /* the user's choice, kept when the widget is removed (see desktop_on ()) */
+        [Description (nick = "desktop")] public bool show_on_desktop { get; set; default = true; }
+
+        /* the widget's card in Raven */
+        [Description (nick = "raven")] public bool show_in_raven { get; set; default = true; }
+        [Description (nick = "raven")] public bool raven_show_graph { get; set; default = true; }
+        /* hours across its sun graph */
+        [Description (nick = "raven")] public int raven_graph_hours { get; set; default = 24; }
 
         [Description (nick = "style")] public string time_font { get; set; default = "Sans Light 56"; }
         [Description (nick = "style")] public string date_font { get; set; default = "Sans 18"; }
@@ -160,6 +168,19 @@ namespace ExtendedClock {
             }
         }
 
+        /* Whether to draw the desktop clock. The plugin file check matters when
+         * the widget is its own package: removing that package can't clear
+         * desktop_enabled, and the clock would stay with no settings page. */
+        public bool desktop_on () {
+            return desktop_enabled && show_on_desktop && FileUtils.test (RAVEN_PLUGIN_FILE, FileTest.EXISTS);
+        }
+
+        /* the desktop clock's date; the untouched default follows the language */
+        public string date_text (DateTime t) {
+            if (date_format == DEFAULT_DATE_FORMAT) return Fmt.long_date (t);
+            return (t.format (date_format) ?? "").strip ();
+        }
+
         public bool has_location () { return latitude != 0.0 || longitude != 0.0; }
 
         public bool has_world_clocks () { return WorldClock.parse (world_clocks).length > 0; }
@@ -199,11 +220,11 @@ namespace ExtendedClock {
 
         public static string title (string id) {
             switch (id) {
-            case "calendar": return "Calendar";
-            case "sun":      return "Sun times";
-            case "sungraph": return "Sun graph";
-            case "clocks":   return "World clocks";
-            case "alarms":   return "Alarms and timers";
+            case "calendar": return _("Calendar");
+            case "sun":      return _("Sun times");
+            case "sungraph": return _("Sun graph");
+            case "clocks":   return _("World clocks");
+            case "alarms":   return _("Alarms and timers");
             default:         return id;
             }
         }

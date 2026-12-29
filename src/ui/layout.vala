@@ -16,7 +16,7 @@ namespace ExtendedClock {
 
         public string describe () {
             var g = monitor.geometry;
-            return "%d×%d%s".printf (g.width, g.height, monitor.is_primary () ? ", primary" : "");
+            return (monitor.is_primary () ? _("%d×%d, primary") : "%d×%d").printf (g.width, g.height);
         }
     }
 
@@ -33,6 +33,7 @@ namespace ExtendedClock {
                     var p = (part ?? "").strip ();
                     if (p != "" && p.down () != "unknown") parts += p;
                 }
+                /* not translated: it names the monitor in config.ini */
                 var id = parts.length > 0 ? string.joinv (" ", parts) : "Monitor %d".printf (i + 1);
                 id = id.replace ("[", "(").replace ("]", ")");   /* keep INI group names sane */
                 var unique = id;
@@ -105,7 +106,7 @@ namespace ExtendedClock {
             var now = new DateTime.now_local ();
             measure (ctx, Fmt.time (now, cfg.use_24h, cfg.show_seconds), attrs (cfg.time_font, m.time_pt), ref w, ref h);
             if (cfg.show_date)
-                measure (ctx, now.format (cfg.date_format) ?? "", attrs (cfg.date_font, m.date_pt), ref w, ref h);
+                measure (ctx, cfg.date_text (now), attrs (cfg.date_font, m.date_pt), ref w, ref h);
             if (cfg.show_sun) {
                 int rows = 1 + (cfg.twilight != Twilight.NONE ? 1 : 0)
                              + (cfg.show_golden_hour ? 1 : 0) + (cfg.show_day_length ? 1 : 0);

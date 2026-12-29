@@ -40,7 +40,10 @@ namespace ExtendedClock {
                 Gtk.Widget w;
                 switch (sec.id) {
                 case "calendar": w = new MonthView (); break;
-                case "sungraph": w = new SunGraph (); break;
+                case "sungraph": 
+                    w = new SunGraph ("graph-hours",
+                        _("Set your location in the Extended Clock applet settings to see the sun graph"));
+                    break;
                 case "sun":      w = new SunTiles (); break;
                 case "clocks":
                     if (!any_clocks) continue;   /* nothing to show yet */
@@ -54,7 +57,7 @@ namespace ExtendedClock {
                 first = false;
             }
             if (first) {
-                root.pack_start (Ui.placeholder ("All sections are switched off in the settings", 18), false, false, 0);
+                root.pack_start (Ui.placeholder (_("All sections are switched off in the settings"), 18), false, false, 0);
             }
             root.show_all ();
         }
@@ -82,7 +85,7 @@ namespace ExtendedClock {
             tiles.can_focus = false;
             pack_start (tiles, false, false, 0);
 
-            hint = Ui.placeholder ("Set your location in the Extended Clock applet settings to see sun times", 12);
+            hint = Ui.placeholder (_("Set your location in the Extended Clock applet settings to see sun times"), 12);
             hint.no_show_all = true;
             pack_start (hint, false, false, 0);
 
@@ -128,26 +131,26 @@ namespace ExtendedClock {
 
             switch (d.sun.state) {
             case SunState.POLAR_DAY:
-                tile (IconKind.SUN, "all day", "Polar day");
+                tile (IconKind.SUN, _("all day"), _("Polar day"));
                 break;
             case SunState.POLAR_NIGHT:
-                tile (IconKind.MOON, "all day", "Polar night");
+                tile (IconKind.MOON, _("all day"), _("Polar night"));
                 break;
             default:
-                tile (IconKind.SUN, Fmt.time (d.sun.rise_time, h24), "Sunrise");
-                tile (IconKind.MOON, Fmt.time (d.sun.set_time, h24), "Sunset");
+                tile (IconKind.SUN, Fmt.time (d.sun.rise_time, h24), _("Sunrise"));
+                tile (IconKind.MOON, Fmt.time (d.sun.set_time, h24), _("Sunset"));
                 break;
             }
             if (d.twilight != null) {
-                tile (IconKind.DAWN, Fmt.time (d.twilight.rise_time, h24), "Dawn");
-                tile (IconKind.DUSK, Fmt.time (d.twilight.set_time, h24), "Dusk");
+                tile (IconKind.DAWN, Fmt.time (d.twilight.rise_time, h24), _("Dawn"));
+                tile (IconKind.DUSK, Fmt.time (d.twilight.set_time, h24), _("Dusk"));
             }
             if (cfg.menu_golden_hour) {
-                tile (IconKind.GOLDEN, Fmt.time (d.golden.rise_time, h24), "Golden ends");
-                tile (IconKind.GOLDEN, Fmt.time (d.golden.set_time, h24), "Golden starts");
+                tile (IconKind.GOLDEN, Fmt.time (d.golden.rise_time, h24), _("Golden ends"));
+                tile (IconKind.GOLDEN, Fmt.time (d.golden.set_time, h24), _("Golden starts"));
             }
             if (cfg.menu_day_length)
-                tile (IconKind.DAY_LENGTH, Fmt.hours (d.day_hours), "Daylight", d.day_hours / 24.0);
+                tile (IconKind.DAY_LENGTH, Fmt.hours (d.day_hours), _("Daylight"), d.day_hours / 24.0);
             tiles.show_all ();
         }
     }

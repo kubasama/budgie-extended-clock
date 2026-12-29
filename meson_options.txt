@@ -1,0 +1,4 @@
+option('applet', type: 'boolean', value: true,
+  description: 'Build the panel applet')
+option('raven', type: 'boolean', value: true,
+  description: 'Build the Raven widget (which also controls the desktop clock)')

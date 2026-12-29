@@ -27,15 +27,15 @@ namespace ExtendedClock {
             add (g);
 
             /* as in Budgie's clock applet */
-            var date = g.switch_row ("Show date", "panel-show-date");
-            var secs = g.switch_row ("Show seconds", "panel-show-seconds");
-            var h24 = g.switch_row ("Use 24 hour time", "use-24h");
-            g.switch_row ("Custom Format", "panel-use-custom-format");
-            var fmt = g.wide_entry ("panel-format", "strftime codes, e.g. %H:%M  %a %-d %b");
-            g.switch_row ("Custom Timezone", "panel-use-custom-timezone");
+            var date = g.switch_row (_("Show date"), "panel-show-date");
+            var secs = g.switch_row (_("Show seconds"), "panel-show-seconds");
+            var h24 = g.switch_row (_("Use 24 hour time"), "use-24h");
+            g.switch_row (_("Custom Format"), "panel-use-custom-format");
+            var fmt = g.wide_entry ("panel-format", /* xgettext:no-c-format */ _("strftime codes, e.g. %H:%M  %a %-d %b"));
+            g.switch_row (_("Custom Timezone"), "panel-use-custom-timezone");
             var tz = timezone_box ();
             g.wide (tz);
-            g.switch_row ("Bell icon for alarms", "panel-show-bell");
+            g.switch_row (_("Bell icon for alarms"), "panel-show-bell");
 
             foreach (var w in new Gtk.Widget[] { date, secs, h24 })
                 cfg.bind_property ("panel-use-custom-format", w, "sensitive",
@@ -44,13 +44,13 @@ namespace ExtendedClock {
             cfg.bind_property ("panel-use-custom-timezone", tz, "sensitive", BindingFlags.SYNC_CREATE);
 
             /* always visible: the applet may be installed without the Raven widget */
-            var place = new Gtk.Label ("Location");
+            var place = new Gtk.Label (_("Location"));
             place.xalign = 0;
             place.margin_top = 8;
             g.wide (place);
             g.location_rows ();
 
-            var title = new Gtk.Label ("Dropdown menu");
+            var title = new Gtk.Label (_("Dropdown menu"));
             title.xalign = 0;
             title.margin_top = 8;
             g.wide (title);
@@ -74,11 +74,13 @@ namespace ExtendedClock {
                 if (!entry.has_focus) entry.text = cfg.panel_timezone;
                 var c = new WorldClock (cfg.panel_timezone.strip (), "");
                 if (c.time_zone () == null) {
-                    offset.label = "Unknown zone, showing UTC";
+                    offset.label = _("Unknown zone, showing UTC");
                     return;
                 }
-                var diff = c.offset_text (new DateTime.now_local ());
-                offset.label = diff == "same time" ? "Same as local time" : diff + " from local time";
+                var now = new DateTime.now_local ();
+                /* Translators: %s is an offset: "+6h from local time" */
+                offset.label = c.offset_seconds (now) == 0 ? _("Same as local time")
+                                                           : _("%s from local time").printf (c.offset_text (now));
             };
             Ui.Func commit = () => {
                 if (entry.text.strip () == cfg.panel_timezone) return;
@@ -151,7 +153,7 @@ namespace ExtendedClock {
             if (options != null) {
                 var more = new Gtk.ToggleButton ();
                 more.relief = Gtk.ReliefStyle.NONE;
-                more.tooltip_text = "Options";
+                more.tooltip_text = _("Options");
                 more.active = open_ids.contains (id);
                 var arrow = new Gtk.Image.from_icon_name (Ui.fold_icon (more.active), Gtk.IconSize.MENU);
                 more.add (arrow);
@@ -170,8 +172,8 @@ namespace ExtendedClock {
                 revealer.add (options);
             }
 
-            var up = Ui.flat_icon_button ("go-up-symbolic", "Move up");
-            var down = Ui.flat_icon_button ("go-down-symbolic", "Move down");
+            var up = Ui.flat_icon_button ("go-up-symbolic", _("Move up"));
+            var down = Ui.flat_icon_button ("go-down-symbolic", _("Move down"));
             up.sensitive = idx > 0;
             down.sensitive = idx < list.length - 1;
             up.clicked.connect (() => move (idx, -1));
@@ -217,33 +219,33 @@ namespace ExtendedClock {
 
         private Gtk.Widget calendar_options () {
             var g = small_grid ();
-            g.int_choice_row ("Week starts on", "week-start", { 1, 7 }, { "Monday", "Sunday" });
+            g.int_choice_row (_("Week starts on"), "week-start", { 1, 7 }, { _("Monday"), _("Sunday") });
             return g;
         }
 
         private Gtk.Widget graph_options () {
             var g = small_grid ();
-            g.int_choice_row ("Hours shown", "graph-hours", { 12, 24, 48 }, { "12 hours", "24 hours", "48 hours" });
+            g.graph_hours_row ("graph-hours");
             return g;
         }
 
         private Gtk.Widget sun_options () {
             var g = small_grid ();
-            g.twilight_row ("Dawn / dusk", "menu-twilight");
-            g.switch_row ("Golden hour", "menu-golden-hour");
-            g.switch_row ("Day length", "menu-day-length");
+            g.twilight_row (_("Dawn / dusk"), "menu-twilight");
+            g.switch_row (_("Golden hour"), "menu-golden-hour");
+            g.switch_row (_("Day length"), "menu-day-length");
             return g;
         }
 
         private Gtk.Widget alarm_options () {
             var g = small_grid ();
-            g.row ("Alarm sound", sound_chooser ("alarm-sound", false));
-            g.row ("Timer sound", sound_chooser ("timer-sound", true));
-            g.spin_row ("Fade in (s)", "fade-in-seconds", 0, 300, 5, 0,
-                        "Seconds to reach full volume; 0 = full volume straight away");
-            g.switch_row ("Pause media", "pause-media");
-            g.spin_row ("Snooze (min)", "snooze-minutes", 1, 120, 1);
-            g.spin_row ("Stop after (min)", "ring-minutes", 1, 120, 1, 0, "Stop ringing by itself after this long");
+            g.row (_("Alarm sound"), sound_chooser ("alarm-sound", false));
+            g.row (_("Timer sound"), sound_chooser ("timer-sound", true));
+            g.spin_row (_("Fade in (s)"), "fade-in-seconds", 0, 300, 5, 0,
+                        _("Seconds to reach full volume; 0 = full volume straight away"));
+            g.switch_row (_("Pause media"), "pause-media");
+            g.spin_row (_("Snooze (min)"), "snooze-minutes", 1, 120, 1);
+            g.spin_row (_("Stop after (min)"), "ring-minutes", 1, 120, 1, 0, _("Stop ringing by itself after this long"));
             return g;
         }
 
@@ -263,14 +265,14 @@ namespace ExtendedClock {
                 filling = true;
                 combo.remove_all ();
                 var def = Sounds.default_sound (timer);
-                combo.append ("", def != null ? "Default (%s)".printf (Sounds.title_for (def)) : "Default");
+                combo.append ("", def != null ? _("Default (%s)").printf (Sounds.title_for (def)) : _("Default"));
                 bool listed = current == "";
                 foreach (var path in Sounds.list ()) {
                     combo.append (path, Sounds.title_for (path));
                     if (path == current) listed = true;
                 }
                 if (!listed) combo.append (current, Path.get_basename (current));
-                combo.append (OTHER, "Other file…");
+                combo.append (OTHER, _("Other file…"));
                 combo.active_id = current;
                 filling = false;
             };
@@ -282,11 +284,11 @@ namespace ExtendedClock {
                     cfg.set (prop, combo.active_id);
                     return;
                 }
-                var dlg = new Gtk.FileChooserNative (timer ? "Timer sound" : "Alarm sound",
+                var dlg = new Gtk.FileChooserNative (timer ? _("Timer sound") : _("Alarm sound"),
                                                      (Gtk.Window) get_toplevel (),
-                                                     Gtk.FileChooserAction.OPEN, "_Use", "_Cancel");
+                                                     Gtk.FileChooserAction.OPEN, _("_Use"), _("_Cancel"));
                 var filter = new Gtk.FileFilter ();
-                filter.set_filter_name ("Audio");
+                filter.set_filter_name (_("Audio"));
                 filter.add_mime_type ("audio/*");
                 dlg.add_filter (filter);
                 if (dlg.run () == Gtk.ResponseType.ACCEPT) cfg.set (prop, dlg.get_filename () ?? "");
@@ -294,7 +296,7 @@ namespace ExtendedClock {
             });
 
             var test = new Gtk.Button.from_icon_name ("media-playback-start-symbolic", Gtk.IconSize.MENU);
-            test.tooltip_text = "Play it";
+            test.tooltip_text = _("Play it");
             test.clicked.connect (() => {
                 string current;
                 cfg.get (prop, out current);
@@ -325,10 +327,10 @@ namespace ExtendedClock {
             add_line.get_style_context ().add_class (Gtk.STYLE_CLASS_LINKED);
             var zone = new ZoneEntry ();
             var name = new Gtk.Entry ();
-            name.placeholder_text = "Name";
+            name.placeholder_text = _("Name");
             name.width_chars = 8;
             var add = new Gtk.Button.from_icon_name ("list-add-symbolic", Gtk.IconSize.MENU);
-            add.tooltip_text = "Add this clock";
+            add.tooltip_text = _("Add this clock");
             Ui.Func do_add = () => {
                 var z = zone.resolve ();
                 if (z == null) return;
@@ -358,7 +360,7 @@ namespace ExtendedClock {
             foreach (var c in rows.get_children ()) c.destroy ();
             var list = WorldClock.parse (built_for);
             if (list.length == 0) {
-                var l = Ui.dim_label ("No clocks yet");
+                var l = Ui.dim_label (_("No clocks yet"));
                 l.xalign = 0;
                 rows.pack_start (l, false, false, 0);
             }
@@ -370,7 +372,7 @@ namespace ExtendedClock {
                     Markup.escape_text (list[i].name), Markup.escape_text (list[i].zone)));
                 l.xalign = 0;
                 l.ellipsize = Pango.EllipsizeMode.END;
-                var rm = Ui.flat_icon_button ("list-remove-symbolic", "Remove");
+                var rm = Ui.flat_icon_button ("list-remove-symbolic", _("Remove"));
                 rm.clicked.connect (() => {
                     var cur = WorldClock.parse (cfg.world_clocks);
                     WorldClock[] keep = {};

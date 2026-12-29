@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 /* The background service: draws the desktop clock (while the Raven widget is
- * added) and rings alarms (while there are any). Kept out of budgie-panel so a
+ * added and set to show it) and rings alarms (while there are any). Kept out of budgie-panel so a
  * problem here can't take the panel down, and so alarms ring while the panel
  * restarts. The widget and the applet start it; it quits when it has nothing
  * to do. */
@@ -39,7 +39,7 @@ namespace ExtendedClock {
 
         public App () {
             Object (application_id: APP_ID, flags: ApplicationFlags.HANDLES_COMMAND_LINE);
-            add_main_option ("quit", 'q', OptionFlags.NONE, OptionArg.NONE, "Stop the running service", null);
+            add_main_option ("quit", 'q', OptionFlags.NONE, OptionArg.NONE, _("Stop the running service"), null);
             server = new AlarmsServer (this);
         }
 
@@ -109,7 +109,7 @@ namespace ExtendedClock {
         }
 
         private void notify_ringing (Alarm a) {
-            var body = a.is_timer () ? "%s timer is up".printf (Fmt.duration (a.duration)) : a.time_text (cfg.use_24h);
+            var body = a.is_timer () ? _("%s timer is up").printf (Fmt.duration (a.duration)) : a.time_text (cfg.use_24h);
             notifier.show (a.id, a.title (), body, cfg.snooze_minutes);
         }
 
@@ -118,7 +118,7 @@ namespace ExtendedClock {
             Timers.cancel (ref idle_quit_id);
             idle_quit_id = Timeout.add_seconds (5, () => {
                 idle_quit_id = 0;
-                if (!cfg.desktop_enabled && !store.any_enabled () && !engine.busy ()) quit ();
+                if (!cfg.desktop_on () && !store.any_enabled () && !engine.busy ()) quit ();
                 return Source.REMOVE;
             });
         }
@@ -126,7 +126,7 @@ namespace ExtendedClock {
         /* ---- desktop clock ---- */
 
         private void refresh_desktop () {
-            ticker.seconds = cfg.desktop_enabled && cfg.show_seconds;
+            ticker.seconds = cfg.desktop_on () && cfg.show_seconds;
             restyle ();
             sync_windows ();
             update_text ();
@@ -148,7 +148,7 @@ namespace ExtendedClock {
         private void sync_windows () {
             var connected = new HashTable<string, Gdk.Monitor> (str_hash, str_equal);
             bool new_monitor = false;
-            if (cfg.desktop_enabled && GtkLayerShell.is_supported ()) {
+            if (cfg.desktop_on () && GtkLayerShell.is_supported ()) {
                 var scanned = Monitors.scan (Gdk.Display.get_default ());
                 foreach (var e in scanned.data) {
                     connected.insert (e.id, e.monitor);
@@ -197,13 +197,15 @@ namespace ExtendedClock {
             if (windows.size () == 0) return;
             var now = new DateTime.now_local ();
             var time = Fmt.time (now, cfg.use_24h, cfg.show_seconds);
-            string? date = cfg.show_date ? (now.format (cfg.date_format) ?? "").strip () : null;
+            string? date = cfg.show_date ? cfg.date_text (now) : null;
             var d = SunDay.for_day (now, cfg.latitude, cfg.longitude, cfg.twilight);
             windows.foreach ((id, w) => w.update (time, date, cfg, d));
         }
     }
 
     public static int main (string[] args) {
+        Intl.setlocale ();
+        I18n.init ();
         Environment.set_prgname (APP_ID);
         Environment.set_application_name ("Extended Clock");
         Gst.init (ref args);

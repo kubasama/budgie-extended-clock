@@ -107,12 +107,12 @@ namespace ExtendedClock {
             bool h24 = cfg.use_24h;
             switch (d.sun.state) {
             case SunState.POLAR_DAY:
-                sunrise.set_text ("polar day");
+                sunrise.set_text (_("polar day"));
                 sunset.set_text (null);
                 break;
             case SunState.POLAR_NIGHT:
                 sunrise.set_text (null);
-                sunset.set_text ("polar night");
+                sunset.set_text (_("polar night"));
                 break;
             default:
                 sunrise.set_text (Fmt.time (d.sun.rise_time, h24));

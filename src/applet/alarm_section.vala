@@ -49,7 +49,7 @@ namespace ExtendedClock {
             list.activate_on_single_click = true;
             /* on the popover's own background, like the screenshot applet's history */
             Ui.transparent_list (list);
-            var placeholder = Ui.placeholder ("Your alarms and timers will show up here", 18);
+            var placeholder = Ui.placeholder (_("Your alarms and timers will show up here"), 18);
             placeholder.show ();
             list.set_placeholder (placeholder);
             list.row_activated.connect ((row) => {
@@ -65,8 +65,8 @@ namespace ExtendedClock {
 
             /* bottom: [New alarm | New timer], or the form that replaces them;
              * proper buttons, so they stand out from the list above */
-            var new_alarm = new Gtk.Button.with_label ("New alarm");
-            var new_timer = new Gtk.Button.with_label ("New timer");
+            var new_alarm = new Gtk.Button.with_label (_("New alarm"));
+            var new_timer = new Gtk.Button.with_label (_("New timer"));
             foreach (var b in new Gtk.Button[] { new_alarm, new_timer }) {
                 b.image = new Gtk.Image.from_icon_name ("list-add-symbolic", Gtk.IconSize.BUTTON);
                 b.always_show_image = true;
@@ -129,12 +129,16 @@ namespace ExtendedClock {
 
         /* "Weekdays · in 8 h 36 min", "10 min timer" */
         private string subtitle (Alarm a, DateTime now) {
-            if (client.is_ringing (a.id)) return "Ringing";
-            if (a.is_timer ()) return Fmt.duration (a.duration) + " timer";
+            if (client.is_ringing (a.id)) return _("Ringing");
+            if (a.is_timer ()) {
+                /* Translators: %s is a length of time: "10 min timer" */
+                return _("%s timer").printf (Fmt.duration (a.duration));
+            }
             var days = Alarm.days_text (a.days);
             var next = a.next_after (now);
             if (next == null) return days;
-            return "%s · in %s".printf (days, Fmt.short_span (next.to_unix () - now.to_unix ()));
+            /* Translators: when it repeats, then how long until it rings: "Weekdays · in 8h 36m" */
+            return _("%s · in %s").printf (days, Fmt.short_span (next.to_unix () - now.to_unix ()));
         }
 
         /* ---- list ---- */
@@ -149,7 +153,7 @@ namespace ExtendedClock {
                 list.add (row);
                 row.show_all ();
             }
-            var title = "<b>Alarms</b>";
+            var title = "<b>%s</b>".printf (Markup.escape_text (_("Alarms")));
             if (alarms.length > 0) title += "  <span alpha=\"60%%\">(%u)</span>".printf (alarms.length);
             label = title;
         }
@@ -197,21 +201,21 @@ namespace ExtendedClock {
             var actions = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 4);
             actions.valign = Gtk.Align.CENTER;
             if (ringing) {
-                var snooze = new Gtk.Button.with_label ("Snooze");
+                var snooze = new Gtk.Button.with_label (_("Snooze"));
                 snooze.clicked.connect (() => client.snooze (a.id));
-                var dismiss = Ui.suggested_button ("Dismiss");
+                var dismiss = Ui.suggested_button (_("Dismiss"));
                 dismiss.clicked.connect (() => client.dismiss (a.id));
                 actions.pack_start (snooze, false, false, 0);
                 actions.pack_start (dismiss, false, false, 0);
             } else if (a.is_timer ()) {
-                var cancel = Ui.flat_icon_button ("window-close-symbolic", "Cancel timer", Gtk.IconSize.BUTTON);
+                var cancel = Ui.flat_icon_button ("window-close-symbolic", _("Cancel timer"), Gtk.IconSize.BUTTON);
                 cancel.clicked.connect (() => store.remove (a.id));
                 actions.pack_start (cancel, false, false, 0);
             } else {
                 var sw = new Gtk.Switch ();
                 sw.valign = Gtk.Align.CENTER;
                 sw.active = a.enabled;
-                sw.tooltip_text = "On or off";
+                sw.tooltip_text = _("On or off");
                 sw.notify["active"].connect (() => {
                     a.enabled = sw.active;
                     if (sw.active) Service.ensure_running ();
@@ -224,7 +228,7 @@ namespace ExtendedClock {
             var row = new Gtk.ListBoxRow ();
             row.set_data<Alarm> ("alarm", a);
             row.activatable = !a.is_timer () && !ringing;
-            if (row.activatable) row.tooltip_text = "Click to edit or delete";
+            if (row.activatable) row.tooltip_text = _("Click to edit or delete");
             row.add (box);
             return row;
         }
@@ -250,7 +254,7 @@ namespace ExtendedClock {
         }
 
         protected Gtk.Button cancel_button () {
-            var b = Ui.flat_button ("Cancel");
+            var b = Ui.flat_button (_("Cancel"));
             b.clicked.connect (() => done ());
             return b;
         }
@@ -277,12 +281,12 @@ namespace ExtendedClock {
         private Alarm? editing = null;
 
         public AlarmForm () {
-            en_time = Ui.short_entry ("e.g. 7:30, 0730 or 7:30pm");
+            en_time = Ui.short_entry (_("e.g. 7:30, 0730 or 7:30pm"));
             en_time.activate.connect (save);
-            grid.row ("Time", en_time);
+            grid.row (_("Time"), en_time);
 
             var day_box = linked ();
-            day_box.tooltip_text = "No days: rings once";
+            day_box.tooltip_text = _("No days: rings once");
             for (int i = 0; i < 7; i++) {
                 var day = Fmt.weekday (i);
                 var name = day.format ("%a") ?? "?";
@@ -293,22 +297,22 @@ namespace ExtendedClock {
                 days += b;
                 day_box.pack_start (b, false, false, 0);
             }
-            grid.row ("Repeat", day_box);
+            grid.row (_("Repeat"), day_box);
 
             en_label = new Gtk.Entry ();
             en_label.width_chars = 12;
-            en_label.placeholder_text = "optional";
+            en_label.placeholder_text = _("optional");
             en_label.activate.connect (save);
-            grid.row ("Label", en_label);
+            grid.row (_("Label"), en_label);
 
-            bt_delete = Ui.flat_button ("Delete");
+            bt_delete = Ui.flat_button (_("Delete"));
             bt_delete.get_style_context ().add_class (Gtk.STYLE_CLASS_DESTRUCTIVE_ACTION);
             bt_delete.no_show_all = true;
             bt_delete.clicked.connect (() => {
                 if (editing != null) AlarmStore.get_default ().remove (editing.id);
                 done ();
             });
-            bt_save = Ui.suggested_button ("Add");
+            bt_save = Ui.suggested_button (_("Add"));
             bt_save.clicked.connect (save);
             pack_start (Ui.button_row ({ bt_delete, cancel_button (), bt_save }), false, false, 0);
         }
@@ -375,7 +379,7 @@ namespace ExtendedClock {
             en_time.text = "%02d:%02d".printf (a.hour, a.minute);
             for (int i = 0; i < 7; i++) days[i].active = (a.days & (1 << i)) != 0;
             en_label.text = a.label;
-            bt_save.label = "Save";
+            bt_save.label = _("Save");
             bt_delete.show ();
         }
 
@@ -386,7 +390,7 @@ namespace ExtendedClock {
             en_time.placeholder_text = "%02d:00".printf (new DateTime.now_local ().add_hours (1).get_hour ());
             foreach (var b in days) b.active = false;
             en_label.text = "";
-            bt_save.label = "Add";
+            bt_save.label = _("Add");
             bt_delete.hide ();
         }
     }
@@ -403,18 +407,18 @@ namespace ExtendedClock {
             var presets = linked ();
             foreach (var m in PRESETS) {
                 var b = new Gtk.Button.with_label ("%d".printf (m));
-                b.tooltip_text = "Start a %d minute timer".printf (m);
+                b.tooltip_text = dngettext (GETTEXT_DOMAIN, "Start a %d minute timer", "Start a %d-minute timer", m).printf (m);
                 Ui.narrow (b);
                 b.clicked.connect (() => start (m * 60));
                 presets.pack_start (b, false, false, 0);
             }
-            grid.row ("Quick start", presets);
+            grid.row (_("Quick start"), presets);
 
-            en_minutes = Ui.short_entry ("Minutes, or m:ss");
+            en_minutes = Ui.short_entry (_("Minutes, or m:ss"));
             en_minutes.activate.connect (start_typed);
-            grid.row ("Minutes", en_minutes);
+            grid.row (_("Minutes"), en_minutes);
 
-            var go = Ui.suggested_button ("Start");
+            var go = Ui.suggested_button (_("Start"));
             go.clicked.connect (start_typed);
             pack_start (Ui.button_row ({ cancel_button (), go }), false, false, 0);
         }

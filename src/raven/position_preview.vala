@@ -36,6 +36,19 @@ namespace ExtendedClock {
             queue_draw ();
         }
 
+        private static string anchor_title (Anchor a) {
+            switch (a) {
+            case Anchor.TOP_LEFT:     return _("top left");
+            case Anchor.TOP:          return _("top");
+            case Anchor.TOP_RIGHT:    return _("top right");
+            case Anchor.LEFT:         return _("left");
+            case Anchor.RIGHT:        return _("right");
+            case Anchor.BOTTOM_LEFT:  return _("bottom left");
+            case Anchor.BOTTOM:       return _("bottom");
+            case Anchor.BOTTOM_RIGHT: return _("bottom right");
+            default:                  return _("middle");
+            }
+        }
 
         private void frame (out double scale, out double ox, out double oy) {
             int w = get_allocated_width (), h = get_allocated_height ();
@@ -164,10 +177,10 @@ namespace ExtendedClock {
             /* caption: where it sticks and how far */
             var a = mc.position;
             string[] parts = {};
-            if (a.has_x ()) parts += "%d px".printf (mc.offset_x);
-            if (a.has_y ()) parts += "%d px".printf (mc.offset_y);
-            var dist = parts.length > 0 ? string.joinv (", ", parts) : "centred";
-            var layout = create_pango_layout ("%s · %s".printf (a.to_name (), dist));
+            if (a.has_x ()) parts += _("%d px").printf (mc.offset_x);
+            if (a.has_y ()) parts += _("%d px").printf (mc.offset_y);
+            var dist = parts.length > 0 ? string.joinv (", ", parts) : _("centred");
+            var layout = create_pango_layout ("%s · %s".printf (anchor_title (a), dist));
             var fd = get_pango_context ().get_font_description ().copy ();
             fd.set_size ((int) (fd.get_size () * 0.85));
             layout.set_font_description (fd);

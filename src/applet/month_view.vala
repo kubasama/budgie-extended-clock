@@ -50,11 +50,11 @@ namespace ExtendedClock {
             add_style (title, "ec-month");
             head.pack_start (title, true, true, 0);
 
-            today_button = Ui.flat_button ("Today");
+            today_button = Ui.flat_button (_("Today"));
             today_button.no_show_all = true;
             today_button.clicked.connect (go_today);
-            var prev = Ui.flat_icon_button ("go-previous-symbolic", "Previous month");
-            var next = Ui.flat_icon_button ("go-next-symbolic", "Next month");
+            var prev = Ui.flat_icon_button ("go-previous-symbolic", _("Previous month"));
+            var next = Ui.flat_icon_button ("go-next-symbolic", _("Next month"));
             prev.clicked.connect (() => shift (-1));
             next.clicked.connect (() => shift (1));
             head.pack_start (today_button, false, false, 0);
@@ -125,7 +125,8 @@ namespace ExtendedClock {
         private void fill () {
             var now = new DateTime.now_local ();
             var first = new DateTime.local (year, month, 1, 12, 0, 0);
-            title.set_markup ("<b>%s</b> %d".printf (Markup.escape_text (first.format ("%B") ?? ""), year));
+            /* %OB: the month on its own, where that differs ("grudzień", not "grudnia") */
+            title.set_markup ("<b>%s</b> %d".printf (Markup.escape_text (first.format ("%OB") ?? ""), year));
             today_button.visible = year != now.get_year () || month != now.get_month ();
 
             int start = cfg.week_start.clamp (1, 7);   /* 1 = Monday */
@@ -147,7 +148,9 @@ namespace ExtendedClock {
                 set_class (l, "ec-weekend", cursor.get_day_of_week () >= 6);
                 set_class (l, "ec-today", cursor.get_year () == now.get_year ()
                                           && cursor.get_day_of_year () == now.get_day_of_year ());
-                l.tooltip_text = cursor.format ("%A, %-d %B %Y");
+                /* Translators: a full date in strftime codes: %A weekday, %-d day, %B month, %Y year */
+                /* xgettext:no-c-format */
+                l.tooltip_text = cursor.format (_("%A, %-d %B %Y"));
                 cursor = cursor.add_days (1);
             }
             grid.show_all ();

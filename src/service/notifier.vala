@@ -86,7 +86,7 @@ namespace ExtendedClock {
             var s = shown.lookup (alarm_id);
             if (conn == null || s == null) return;
             var actions = new VariantBuilder (new VariantType ("as"));
-            foreach (var a in new string[] { "snooze", "Snooze %d min".printf (s.snooze), "dismiss", "Dismiss" })
+            foreach (var a in new string[] { "snooze", _("Snooze %d min").printf (s.snooze), "dismiss", _("Dismiss") })
                 actions.add ("s", a);
             var hints = new VariantBuilder (new VariantType ("a{sv}"));
             hints.add ("{sv}", "urgency", new Variant.byte (2));

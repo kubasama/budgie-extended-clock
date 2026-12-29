@@ -152,11 +152,19 @@ namespace ExtendedClock {
             return cb;
         }
 
+        /* hours across a sun graph */
+        public Gtk.ComboBoxText graph_hours_row (string prop) {
+            int[] hours = { 12, 24, 48 };
+            string[] titles = {};
+            foreach (var h in hours) titles += dngettext (GETTEXT_DOMAIN, "%d hour", "%d hours", h).printf (h);
+            return int_choice_row (_("Hours shown"), prop, hours, titles);
+        }
+
         /* Twilight property: off / civil / nautical / astronomical */
         public Gtk.ComboBoxText twilight_row (string label, string prop, IconKind? icon = null) {
             return enum_row (label, prop, typeof (Twilight),
                              { "none", "civil", "nautical", "astronomical" },
-                             { "Off", "Civil (−6°)", "Nautical (−12°)", "Astronomical (−18°)" },
+                             { _("Off"), _("Civil (−6°)"), _("Nautical (−12°)"), _("Astronomical (−18°)") },
                              icon);
         }
 
@@ -182,10 +190,13 @@ namespace ExtendedClock {
 
         /* latitude/longitude, used by both settings pages */
         public Gtk.Widget[] location_rows () {
-            var lat = new Coordinate (target, "latitude", 90, "N", "S");
-            var lon = new Coordinate (target, "longitude", 180, "E", "W");
-            row ("Latitude", lat);
-            row ("Longitude", lon);
+            /* Translators: one-letter compass points, on a small button */
+            var lat = new Coordinate (target, "latitude", 90, C_("compass", "N"), C_("compass", "S"),
+                                      _("North or south, click to switch"));
+            var lon = new Coordinate (target, "longitude", 180, C_("compass", "E"), C_("compass", "W"),
+                                      _("East or west, click to switch"));
+            row (_("Latitude"), lat);
+            row (_("Longitude"), lon);
             return { lat, lon };
         }
     }
@@ -202,7 +213,8 @@ namespace ExtendedClock {
         private bool negative = false;
         private bool syncing = false;
 
-        public Coordinate (Object target, string prop, double max, string pos_label, string neg_label) {
+        public Coordinate (Object target, string prop, double max, string pos_label, string neg_label,
+                           string side_tip) {
             Object (orientation: Gtk.Orientation.HORIZONTAL, spacing: 0);
             this.target = target;
             this.prop = prop;
@@ -215,8 +227,7 @@ namespace ExtendedClock {
             spin.width_chars = 8;
             side = new Gtk.Button.with_label (pos_label);
             Ui.narrow (side, 4, 16);
-            side.tooltip_text = "%s or %s, click to switch".printf (
-                pos_label == "N" ? "North" : "East", neg_label == "S" ? "south" : "west");
+            side.tooltip_text = side_tip;
             pack_start (side, false, false, 0);
             pack_start (spin, false, false, 0);
 

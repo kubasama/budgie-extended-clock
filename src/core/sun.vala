@@ -134,12 +134,12 @@ namespace ExtendedClock {
 
         /* what the sky is doing at that altitude, for tooltips */
         public string phase (double alt) {
-            if (alt >= GOLDEN) return "Day";
-            if (alt >= HORIZON) return "Golden hour";
-            if (alt >= Twilight.CIVIL.altitude ()) return "Civil twilight";
-            if (alt >= Twilight.NAUTICAL.altitude ()) return "Nautical twilight";
-            if (alt >= Twilight.ASTRONOMICAL.altitude ()) return "Astronomical twilight";
-            return "Night";
+            if (alt >= GOLDEN) return _("Day");
+            if (alt >= HORIZON) return _("Golden hour");
+            if (alt >= Twilight.CIVIL.altitude ()) return _("Civil twilight");
+            if (alt >= Twilight.NAUTICAL.altitude ()) return _("Nautical twilight");
+            if (alt >= Twilight.ASTRONOMICAL.altitude ()) return _("Astronomical twilight");
+            return _("Night");
         }
     }
 
@@ -161,9 +161,9 @@ namespace ExtendedClock {
         public string duration (int seconds) {
             int h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60;
             string[] parts = {};
-            if (h > 0) parts += "%d h".printf (h);
-            if (m > 0) parts += "%d min".printf (m);
-            if (s > 0 || parts.length == 0) parts += "%d s".printf (s);
+            if (h > 0) parts += _("%d h").printf (h);
+            if (m > 0) parts += _("%d min").printf (m);
+            if (s > 0 || parts.length == 0) parts += _("%d s").printf (s);
             return string.joinv (" ", parts);
         }
 
@@ -176,15 +176,33 @@ namespace ExtendedClock {
 
         /* "4h 3m", "45m", "2d 3h", rounded up to the minute */
         public string short_span (int64 seconds) {
-            int64 m = (seconds + 59) / 60, h = m / 60, d = h / 24;
-            if (d > 0) return "%lldd %lldh".printf (d, h % 24);
-            if (h > 0) return "%lldh %lldm".printf (h, m % 60);
-            return "%lldm".printf (m);
+            int m = (int) ((seconds + 59) / 60), h = m / 60, d = h / 24;
+            /* Translators: days and hours, as short as possible: "2d 3h" */
+            if (d > 0) return _("%dd %dh").printf (d, h % 24);
+            if (h > 0) return _("%dh %dm").printf (h, m % 60);
+            return _("%dm").printf (m);
+        }
+
+        /* "6h", "5h 30m" */
+        public string short_hm (int minutes) {
+            int h = minutes / 60, m = minutes % 60;
+            /* Translators: hours, as short as possible: "6h" */
+            if (m == 0) return _("%dh").printf (h);
+            /* Translators: hours and minutes, as short as possible: "5h 30m" */
+            return _("%dh %dm").printf (h, m);
+        }
+
+        /* "Tuesday, 29 December", the way the language writes it */
+        public string long_date (DateTime t) {
+            /* Translators: a date without the year, in strftime codes: %A weekday,
+             * %-d day, %B month. Put them in your language's order. */
+            /* xgettext:no-c-format */
+            return (t.format (_("%A, %-d %B")) ?? "").strip ();
         }
 
         public string hours (double h) {
             int mins = (int) Math.round (h * 60.0);
-            return "%d h %02d min".printf (mins / 60, mins % 60);
+            return _("%d h %02d min").printf (mins / 60, mins % 60);
         }
     }
 }

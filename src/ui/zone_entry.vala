@@ -7,7 +7,7 @@
 namespace ExtendedClock {
 
     public class ZoneEntry : Gtk.Entry {
-        private const string HINT = "Type a city or a zone and press Enter";
+        private const string HINT = N_("Type a city or a zone and press Enter");
 
         /* a zone was picked from the completion list */
         public signal void picked ();
@@ -28,8 +28,8 @@ namespace ExtendedClock {
         }
 
         construct {
-            placeholder_text = "City or zone, e.g. Tokyo";
-            tooltip_text = HINT;
+            placeholder_text = _("City or zone, e.g. Tokyo");
+            tooltip_text = _(HINT);
             hexpand = true;
 
             var model = zone_model ();
@@ -54,7 +54,7 @@ namespace ExtendedClock {
 
             changed.connect (() => {
                 get_style_context ().remove_class (Gtk.STYLE_CLASS_ERROR);
-                tooltip_text = HINT;
+                tooltip_text = _(HINT);
             });
         }
 
@@ -65,8 +65,8 @@ namespace ExtendedClock {
             if (z == null) {
                 get_style_context ().add_class (Gtk.STYLE_CLASS_ERROR);
                 tooltip_text = text.strip () == ""
-                    ? "Type a city or a zone"
-                    : "No single zone matches \"%s\"; pick one from the list".printf (text.strip ());
+                    ? _("Type a city or a zone")
+                    : _("No single zone matches \"%s\"; pick one from the list").printf (text.strip ());
             }
             return z;
         }

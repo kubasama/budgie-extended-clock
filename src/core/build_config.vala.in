@@ -2,4 +2,8 @@ namespace ExtendedClock {
     public const string LIBEXECDIR = "@LIBEXECDIR@";
     public const string VERSION = "@VERSION@";
     public const string PKGDATADIR = "@PKGDATADIR@";
+    public const string GETTEXT_DOMAIN = "@GETTEXT_DOMAIN@";
+    public const string LOCALEDIR = "@LOCALEDIR@";
+    /* where the Raven widget's .plugin file is installed, "" if it isn't built */
+    public const string RAVEN_PLUGIN_FILE = "@RAVEN_PLUGIN_FILE@";
 }

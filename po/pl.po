@@ -1,0 +1,835 @@
+# Polish translation of Budgie Extended Clock.
+# This file is distributed under the same license as the budgie-extended-clock package.
+# First version translated by AI and not yet checked by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: budgie-extended-clock\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 00:55+0100\n"
+"PO-Revision-Date: 2026-12-29 00:55+0100\n"
+"Last-Translator: \n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: src/applet/alarm_section.vala:52
+msgid "Your alarms and timers will show up here"
+msgstr "Tu pojawią się Twoje alarmy i minutniki"
+
+#. bottom: [New alarm | New timer], or the form that replaces them;
+#. * proper buttons, so they stand out from the list above
+#: src/applet/alarm_section.vala:68
+msgid "New alarm"
+msgstr "Nowy alarm"
+
+#: src/applet/alarm_section.vala:69
+msgid "New timer"
+msgstr "Nowy minutnik"
+
+#: src/applet/alarm_section.vala:132
+msgid "Ringing"
+msgstr "Dzwoni"
+
+#. Translators: %s is a length of time: "10 min timer"
+#: src/applet/alarm_section.vala:135
+#, c-format
+msgid "%s timer"
+msgstr "Minutnik: %s"
+
+#. Translators: when it repeats, then how long until it rings: "Weekdays · in
+#. 8h 36m"
+#: src/applet/alarm_section.vala:141
+#, c-format
+msgid "%s · in %s"
+msgstr "%s · za %s"
+
+#: src/applet/alarm_section.vala:156
+msgid "Alarms"
+msgstr "Alarmy"
+
+#: src/applet/alarm_section.vala:204
+msgid "Snooze"
+msgstr "Drzemka"
+
+#: src/applet/alarm_section.vala:206 src/service/notifier.vala:89
+msgid "Dismiss"
+msgstr "Wyłącz"
+
+#: src/applet/alarm_section.vala:211
+msgid "Cancel timer"
+msgstr "Anuluj minutnik"
+
+#: src/applet/alarm_section.vala:218
+msgid "On or off"
+msgstr "Włączony lub wyłączony"
+
+#: src/applet/alarm_section.vala:231
+msgid "Click to edit or delete"
+msgstr "Kliknij, aby edytować lub usunąć"
+
+#: src/applet/alarm_section.vala:257
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/applet/alarm_section.vala:284
+msgid "e.g. 7:30, 0730 or 7:30pm"
+msgstr "np. 7:30, 0730 lub 7:30pm"
+
+#: src/applet/alarm_section.vala:286 src/raven/settings_pages.vala:110
+#: src/raven/settings_pages.vala:126
+msgid "Time"
+msgstr "Godzina"
+
+#: src/applet/alarm_section.vala:289
+msgid "No days: rings once"
+msgstr "Bez dni: zadzwoni raz"
+
+#: src/applet/alarm_section.vala:300
+msgid "Repeat"
+msgstr "Powtarzaj"
+
+#: src/applet/alarm_section.vala:304
+msgid "optional"
+msgstr "opcjonalnie"
+
+#: src/applet/alarm_section.vala:306
+msgid "Label"
+msgstr "Etykieta"
+
+#: src/applet/alarm_section.vala:308
+msgid "Delete"
+msgstr "Usuń"
+
+#: src/applet/alarm_section.vala:315 src/applet/alarm_section.vala:393
+msgid "Add"
+msgstr "Dodaj"
+
+#: src/applet/alarm_section.vala:382
+msgid "Save"
+msgstr "Zapisz"
+
+#: src/applet/alarm_section.vala:410
+#, c-format
+msgid "Start a %d minute timer"
+msgid_plural "Start a %d-minute timer"
+msgstr[0] "Uruchom minutnik na %d minutę"
+msgstr[1] "Uruchom minutnik na %d minuty"
+msgstr[2] "Uruchom minutnik na %d minut"
+
+#: src/applet/alarm_section.vala:415
+msgid "Quick start"
+msgstr "Szybki start"
+
+#: src/applet/alarm_section.vala:417
+msgid "Minutes, or m:ss"
+msgstr "Minuty lub m:ss"
+
+#: src/applet/alarm_section.vala:419
+msgid "Minutes"
+msgstr "Minuty"
+
+#: src/applet/alarm_section.vala:421
+msgid "Start"
+msgstr "Start"
+
+#: src/applet/applet.vala:147
+#, c-format
+msgid "Next alarm: %s %s"
+msgstr "Następny alarm: %s %s"
+
+#. data/ExtendedClockApplet.plugin.in's Description, listed here because
+#. xgettext
+#. * can't read .plugin files. Keep the two the same or the translation is
+#. lost.
+#: src/applet/applet.vala:163
+msgid "Panel clock with calendar, sun times, alarms and timers"
+msgstr "Zegar na panelu z kalendarzem, porami słońca, alarmami i minutnikami"
+
+#. as in Budgie's clock applet
+#: src/applet/applet_settings.vala:30 src/raven/settings_pages.vala:113
+msgid "Show date"
+msgstr "Pokaż datę"
+
+#: src/applet/applet_settings.vala:31 src/raven/settings_pages.vala:111
+msgid "Show seconds"
+msgstr "Pokaż sekundy"
+
+#: src/applet/applet_settings.vala:32
+msgid "Use 24 hour time"
+msgstr "Używaj zegara 24-godzinnego"
+
+#: src/applet/applet_settings.vala:33
+msgid "Custom Format"
+msgstr "Format niestandardowy"
+
+#: src/applet/applet_settings.vala:34
+#, no-c-format
+msgid "strftime codes, e.g. %H:%M  %a %-d %b"
+msgstr "Kody strftime, np. %H:%M  %a %-d %b"
+
+#: src/applet/applet_settings.vala:35
+msgid "Custom Timezone"
+msgstr "Niestandardowa strefa czasowa"
+
+#: src/applet/applet_settings.vala:38
+msgid "Bell icon for alarms"
+msgstr "Ikona dzwonka przy alarmach"
+
+#. always visible: the applet may be installed without the Raven widget
+#: src/applet/applet_settings.vala:47 src/raven/settings_pages.vala:88
+msgid "Location"
+msgstr "Lokalizacja"
+
+#: src/applet/applet_settings.vala:53
+msgid "Dropdown menu"
+msgstr "Menu rozwijane"
+
+#: src/applet/applet_settings.vala:77
+msgid "Unknown zone, showing UTC"
+msgstr "Nieznana strefa, pokazuję UTC"
+
+#. Translators: %s is an offset: "+6h from local time"
+#: src/applet/applet_settings.vala:82
+msgid "Same as local time"
+msgstr "Taki sam jak czas lokalny"
+
+#: src/applet/applet_settings.vala:83
+#, c-format
+msgid "%s from local time"
+msgstr "%s względem czasu lokalnego"
+
+#: src/applet/applet_settings.vala:156
+msgid "Options"
+msgstr "Opcje"
+
+#: src/applet/applet_settings.vala:175
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+#: src/applet/applet_settings.vala:176
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+#: src/applet/applet_settings.vala:222
+msgid "Week starts on"
+msgstr "Pierwszy dzień tygodnia"
+
+#: src/applet/applet_settings.vala:222
+msgid "Monday"
+msgstr "Poniedziałek"
+
+#: src/applet/applet_settings.vala:222
+msgid "Sunday"
+msgstr "Niedziela"
+
+#: src/applet/applet_settings.vala:234 src/raven/settings_pages.vala:92
+msgid "Dawn / dusk"
+msgstr "Świt / zmierzch"
+
+#: src/applet/applet_settings.vala:235 src/core/sun.vala:138
+msgid "Golden hour"
+msgstr "Złota godzina"
+
+#: src/applet/applet_settings.vala:236 src/raven/settings_pages.vala:94
+msgid "Day length"
+msgstr "Długość dnia"
+
+#: src/applet/applet_settings.vala:242 src/applet/applet_settings.vala:287
+msgid "Alarm sound"
+msgstr "Dźwięk alarmu"
+
+#: src/applet/applet_settings.vala:243 src/applet/applet_settings.vala:287
+msgid "Timer sound"
+msgstr "Dźwięk minutnika"
+
+#: src/applet/applet_settings.vala:244
+msgid "Fade in (s)"
+msgstr "Stopniowa głośność (s)"
+
+#: src/applet/applet_settings.vala:245
+msgid "Seconds to reach full volume; 0 = full volume straight away"
+msgstr "Sekundy do pełnej głośności; 0 = od razu pełna głośność"
+
+#: src/applet/applet_settings.vala:246
+msgid "Pause media"
+msgstr "Wstrzymaj multimedia"
+
+#: src/applet/applet_settings.vala:247
+msgid "Snooze (min)"
+msgstr "Drzemka (min)"
+
+#: src/applet/applet_settings.vala:248
+msgid "Stop after (min)"
+msgstr "Zatrzymaj po (min)"
+
+#: src/applet/applet_settings.vala:248
+msgid "Stop ringing by itself after this long"
+msgstr "Po tym czasie dzwonek wyłączy się sam"
+
+#: src/applet/applet_settings.vala:268
+#, c-format
+msgid "Default (%s)"
+msgstr "Domyślny (%s)"
+
+#: src/applet/applet_settings.vala:268
+msgid "Default"
+msgstr "Domyślny"
+
+#: src/applet/applet_settings.vala:275
+msgid "Other file…"
+msgstr "Inny plik…"
+
+#: src/applet/applet_settings.vala:289
+msgid "_Use"
+msgstr "_Użyj"
+
+#: src/applet/applet_settings.vala:289
+msgid "_Cancel"
+msgstr "_Anuluj"
+
+#: src/applet/applet_settings.vala:291
+msgid "Audio"
+msgstr "Dźwięk"
+
+#: src/applet/applet_settings.vala:299
+msgid "Play it"
+msgstr "Odtwórz"
+
+#: src/applet/applet_settings.vala:330
+msgid "Name"
+msgstr "Nazwa"
+
+#: src/applet/applet_settings.vala:333
+msgid "Add this clock"
+msgstr "Dodaj ten zegar"
+
+#: src/applet/applet_settings.vala:363
+msgid "No clocks yet"
+msgstr "Nie ma jeszcze zegarów"
+
+#: src/applet/applet_settings.vala:375
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/applet/month_view.vala:53 src/applet/world_clocks.vala:90
+msgid "Today"
+msgstr "Dzisiaj"
+
+#: src/applet/month_view.vala:56
+msgid "Previous month"
+msgstr "Poprzedni miesiąc"
+
+#: src/applet/month_view.vala:57
+msgid "Next month"
+msgstr "Następny miesiąc"
+
+#. Translators: a full date in strftime codes: %A weekday, %-d day, %B month,
+#. %Y year
+#: src/applet/month_view.vala:153
+#, no-c-format
+msgid "%A, %-d %B %Y"
+msgstr "%A, %-d %B %Y"
+
+#: src/applet/popover.vala:45
+msgid ""
+"Set your location in the Extended Clock applet settings to see the sun graph"
+msgstr ""
+"Ustaw lokalizację w ustawieniach apletu Extended Clock, aby zobaczyć wykres "
+"słońca"
+
+#: src/applet/popover.vala:60
+msgid "All sections are switched off in the settings"
+msgstr "Wszystkie sekcje są wyłączone w ustawieniach"
+
+#: src/applet/popover.vala:88
+msgid ""
+"Set your location in the Extended Clock applet settings to see sun times"
+msgstr ""
+"Ustaw lokalizację w ustawieniach apletu Extended Clock, aby zobaczyć pory "
+"słońca"
+
+#: src/applet/popover.vala:134 src/applet/popover.vala:137
+msgid "all day"
+msgstr "cały dzień"
+
+#: src/applet/popover.vala:134
+msgid "Polar day"
+msgstr "Dzień polarny"
+
+#: src/applet/popover.vala:137
+msgid "Polar night"
+msgstr "Noc polarna"
+
+#: src/applet/popover.vala:140
+msgid "Sunrise"
+msgstr "Wschód"
+
+#: src/applet/popover.vala:141
+msgid "Sunset"
+msgstr "Zachód"
+
+#: src/applet/popover.vala:145
+msgid "Dawn"
+msgstr "Świt"
+
+#: src/applet/popover.vala:146
+msgid "Dusk"
+msgstr "Zmierzch"
+
+#: src/applet/popover.vala:149
+msgid "Golden ends"
+msgstr "Złota do"
+
+#: src/applet/popover.vala:150
+msgid "Golden starts"
+msgstr "Złota od"
+
+#: src/applet/popover.vala:153
+msgid "Daylight"
+msgstr "Długość dnia"
+
+#: src/applet/world_clocks.vala:81
+msgid "Unknown zone"
+msgstr "Nieznana strefa"
+
+#: src/applet/world_clocks.vala:90
+msgid "Tomorrow"
+msgstr "Jutro"
+
+#: src/applet/world_clocks.vala:90
+msgid "Yesterday"
+msgstr "Wczoraj"
+
+#. its label, or what it is
+#: src/core/alarms.vala:40
+msgid "Timer"
+msgstr "Minutnik"
+
+#: src/core/alarms.vala:40
+msgid "Alarm"
+msgstr "Alarm"
+
+#: src/core/alarms.vala:72
+msgid "Once"
+msgstr "Jednorazowo"
+
+#: src/core/alarms.vala:73
+msgid "Every day"
+msgstr "Codziennie"
+
+#: src/core/alarms.vala:74
+msgid "Weekdays"
+msgstr "Dni robocze"
+
+#: src/core/alarms.vala:75
+msgid "Weekends"
+msgstr "Weekendy"
+
+#: src/core/config.vala:223
+msgid "Calendar"
+msgstr "Kalendarz"
+
+#: src/core/config.vala:224 src/raven/settings_pages.vala:91
+msgid "Sun times"
+msgstr "Pory słońca"
+
+#: src/core/config.vala:225 src/raven/settings_pages.vala:100
+msgid "Sun graph"
+msgstr "Wykres słońca"
+
+#: src/core/config.vala:226
+msgid "World clocks"
+msgstr "Zegary światowe"
+
+#: src/core/config.vala:227
+msgid "Alarms and timers"
+msgstr "Alarmy i minutniki"
+
+#: src/core/sun.vala:137
+msgid "Day"
+msgstr "Dzień"
+
+#: src/core/sun.vala:139
+msgid "Civil twilight"
+msgstr "Zmierzch cywilny"
+
+#: src/core/sun.vala:140
+msgid "Nautical twilight"
+msgstr "Zmierzch żeglarski"
+
+#: src/core/sun.vala:141
+msgid "Astronomical twilight"
+msgstr "Zmierzch astronomiczny"
+
+#: src/core/sun.vala:142
+msgid "Night"
+msgstr "Noc"
+
+#: src/core/sun.vala:164
+#, c-format
+msgid "%d h"
+msgstr "%d h"
+
+#: src/core/sun.vala:165
+#, c-format
+msgid "%d min"
+msgstr "%d min"
+
+#: src/core/sun.vala:166
+#, c-format
+msgid "%d s"
+msgstr "%d s"
+
+#. Translators: days and hours, as short as possible: "2d 3h"
+#: src/core/sun.vala:181
+#, c-format
+msgid "%dd %dh"
+msgstr "%dd %dh"
+
+#. Translators: hours and minutes, as short as possible: "5h 30m"
+#: src/core/sun.vala:182 src/core/sun.vala:192
+#, c-format
+msgid "%dh %dm"
+msgstr "%dh %dm"
+
+#: src/core/sun.vala:183
+#, c-format
+msgid "%dm"
+msgstr "%dm"
+
+#. Translators: hours, as short as possible: "6h"
+#: src/core/sun.vala:190
+#, c-format
+msgid "%dh"
+msgstr "%dh"
+
+#. Translators: a date without the year, in strftime codes: %A weekday,
+#. * %-d day, %B month. Put them in your language's order.
+#: src/core/sun.vala:200
+#, no-c-format
+msgid "%A, %-d %B"
+msgstr "%A, %-d %B"
+
+#: src/core/sun.vala:205
+#, c-format
+msgid "%d h %02d min"
+msgstr "%d h %02d min"
+
+#: src/core/zones.vala:64
+msgid "unknown zone"
+msgstr "nieznana strefa"
+
+#: src/core/zones.vala:66
+msgid "same time"
+msgstr "ten sam czas"
+
+#: src/raven/position_preview.vala:41
+msgid "top left"
+msgstr "lewy górny róg"
+
+#: src/raven/position_preview.vala:42
+msgid "top"
+msgstr "góra"
+
+#: src/raven/position_preview.vala:43
+msgid "top right"
+msgstr "prawy górny róg"
+
+#: src/raven/position_preview.vala:44
+msgid "left"
+msgstr "lewa strona"
+
+#: src/raven/position_preview.vala:45
+msgid "right"
+msgstr "prawa strona"
+
+#: src/raven/position_preview.vala:46
+msgid "bottom left"
+msgstr "lewy dolny róg"
+
+#: src/raven/position_preview.vala:47
+msgid "bottom"
+msgstr "dół"
+
+#: src/raven/position_preview.vala:48
+msgid "bottom right"
+msgstr "prawy dolny róg"
+
+#: src/raven/position_preview.vala:49
+msgid "middle"
+msgstr "środek"
+
+#: src/raven/position_preview.vala:180 src/raven/position_preview.vala:181
+#, c-format
+msgid "%d px"
+msgstr "%d px"
+
+#: src/raven/position_preview.vala:182
+msgid "centred"
+msgstr "wyśrodkowany"
+
+#: src/raven/raven_widget.vala:83
+msgid ""
+"Set your location in Budgie Desktop Settings → Raven → Widgets → Extended "
+"Clock."
+msgstr ""
+"Ustaw lokalizację: Ustawienia Pulpitu Budgie → Raven → Widżety → Extended "
+"Clock."
+
+#. data/ExtendedClockRaven.plugin.in's Description, listed here because
+#. xgettext
+#. * can't read .plugin files. Keep the two the same or the translation is
+#. lost.
+#: src/raven/raven_widget.vala:175
+msgid "Sun times and a sun graph in Raven, and a clock on your desktop"
+msgstr "Pory słońca i wykres słońca w Raven oraz zegar na pulpicie"
+
+#: src/raven/settings_pages.vala:40
+msgid "General"
+msgstr "Ogólne"
+
+#: src/raven/settings_pages.vala:46
+msgid "Clock"
+msgstr "Zegar"
+
+#: src/raven/settings_pages.vala:47
+msgid "Look"
+msgstr "Wygląd"
+
+#: src/raven/settings_pages.vala:48
+msgid "Monitors"
+msgstr "Monitory"
+
+#: src/raven/settings_pages.vala:84
+msgid "Show in Raven"
+msgstr "Pokaż w Raven"
+
+#: src/raven/settings_pages.vala:85
+msgid "Show on the desktop"
+msgstr "Pokaż na pulpicie"
+
+#: src/raven/settings_pages.vala:86
+msgid "24-hour clock"
+msgstr "Zegar 24-godzinny"
+
+#: src/raven/settings_pages.vala:93
+msgid "Golden hour (ends / starts)"
+msgstr "Złota godzina (koniec / początek)"
+
+#: src/raven/settings_pages.vala:95
+msgid ""
+"Morning on the left, evening on the right. Civil dusk is when it's really "
+"dark enough for lights; astronomical is full night."
+msgstr ""
+"Po lewej rano, po prawej wieczór. Zmierzch cywilny to pora, gdy trzeba już "
+"zapalić światło; astronomiczny to pełna noc."
+
+#: src/raven/settings_pages.vala:97
+msgid "In Raven"
+msgstr "W Raven"
+
+#: src/raven/settings_pages.vala:112
+msgid "Date"
+msgstr "Data"
+
+#: src/raven/settings_pages.vala:115
+#, no-c-format
+msgid ""
+"strftime codes: %A weekday, %a short weekday, %-d day, %B month, %b short "
+"month, %Y year"
+msgstr ""
+"Kody strftime: %A dzień tygodnia, %a skrócony dzień tygodnia, %-d dzień, %B "
+"miesiąc, %b skrócony miesiąc, %Y rok"
+
+#: src/raven/settings_pages.vala:116
+msgid "Format"
+msgstr "Format"
+
+#. Translators: the star, not Sunday
+#: src/raven/settings_pages.vala:119
+msgid "Sun"
+msgstr "Słońce"
+
+#: src/raven/settings_pages.vala:120
+msgid "Show sun times"
+msgstr "Pokaż pory słońca"
+
+#: src/raven/settings_pages.vala:127 src/raven/settings_pages.vala:130
+msgid "Font"
+msgstr "Czcionka"
+
+#: src/raven/settings_pages.vala:128 src/raven/settings_pages.vala:131
+msgid "Colour"
+msgstr "Kolor"
+
+#: src/raven/settings_pages.vala:129
+msgid "Date and sun rows"
+msgstr "Data i pory słońca"
+
+#: src/raven/settings_pages.vala:132
+msgid "Effects"
+msgstr "Efekty"
+
+#: src/raven/settings_pages.vala:133
+msgid "Drop shadow"
+msgstr "Cień"
+
+#: src/raven/settings_pages.vala:140
+msgid "Tick the screens to show the clock on. Select one to place it."
+msgstr ""
+"Zaznacz ekrany, na których ma być zegar. Wybierz jeden, aby ustawić "
+"położenie."
+
+#: src/raven/settings_pages.vala:155
+msgid ""
+"Drag the clock, or click where it should go. The dashed thirds decide which "
+"corner or edge it sticks to."
+msgstr ""
+"Przeciągnij zegar lub kliknij miejsce, w którym ma być. Przerywane linie "
+"wyznaczają, do którego rogu lub krawędzi się przyklei."
+
+#: src/raven/settings_pages.vala:165
+msgid "From the side (px)"
+msgstr "Od boku (px)"
+
+#: src/raven/settings_pages.vala:166
+msgid "From top/bottom (px)"
+msgstr "Od góry/dołu (px)"
+
+#: src/raven/settings_pages.vala:167
+msgid "Size (%)"
+msgstr "Rozmiar (%)"
+
+#: src/raven/settings_pages.vala:168
+msgid "Use on all monitors"
+msgstr "Użyj na wszystkich monitorach"
+
+#: src/raven/settings_pages.vala:169
+msgid "Copy this position and size to every other monitor"
+msgstr "Skopiuj to położenie i rozmiar na pozostałe monitory"
+
+#: src/raven/settings_pages.vala:176
+msgid "Show on newly connected monitors"
+msgstr "Pokazuj na nowo podłączonych monitorach"
+
+#: src/raven/settings_pages.vala:207
+msgid "not connected"
+msgstr "niepodłączony"
+
+#: src/service/main.vala:42
+msgid "Stop the running service"
+msgstr "Zatrzymaj działającą usługę"
+
+#: src/service/main.vala:112
+#, c-format
+msgid "%s timer is up"
+msgstr "Minął ustawiony czas: %s"
+
+#: src/service/notifier.vala:89
+#, c-format
+msgid "Snooze %d min"
+msgstr "Drzemka %d min"
+
+#: src/ui/layout.vala:19
+#, c-format
+msgid "%d×%d, primary"
+msgstr "%d×%d, główny"
+
+#: src/ui/prefs.vala:159
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d godzina"
+msgstr[1] "%d godziny"
+msgstr[2] "%d godzin"
+
+#: src/ui/prefs.vala:160
+msgid "Hours shown"
+msgstr "Zakres godzin"
+
+#: src/ui/prefs.vala:167
+msgid "Off"
+msgstr "Wyłączone"
+
+#: src/ui/prefs.vala:167
+msgid "Civil (−6°)"
+msgstr "Cywilny (−6°)"
+
+#: src/ui/prefs.vala:167
+msgid "Nautical (−12°)"
+msgstr "Żeglarski (−12°)"
+
+#: src/ui/prefs.vala:167
+msgid "Astronomical (−18°)"
+msgstr "Astronomiczny (−18°)"
+
+#. Translators: one-letter compass points, on a small button
+#: src/ui/prefs.vala:194
+msgctxt "compass"
+msgid "N"
+msgstr "N"
+
+#: src/ui/prefs.vala:194
+msgctxt "compass"
+msgid "S"
+msgstr "S"
+
+#: src/ui/prefs.vala:195
+msgid "North or south, click to switch"
+msgstr "Północ lub południe, kliknij, aby przełączyć"
+
+#: src/ui/prefs.vala:196
+msgctxt "compass"
+msgid "E"
+msgstr "E"
+
+#: src/ui/prefs.vala:196
+msgctxt "compass"
+msgid "W"
+msgstr "W"
+
+#: src/ui/prefs.vala:197
+msgid "East or west, click to switch"
+msgstr "Wschód lub zachód, kliknij, aby przełączyć"
+
+#: src/ui/prefs.vala:198
+msgid "Latitude"
+msgstr "Szerokość geograficzna"
+
+#: src/ui/prefs.vala:199
+msgid "Longitude"
+msgstr "Długość geograficzna"
+
+#. Translators: weekday, time, what the sky is doing, the sun's height
+#: src/ui/sun_graph.vala:206
+#, c-format
+msgid "%s %s · %s (sun %+.0f°)"
+msgstr "%s %s · %s (słońce %+.0f°)"
+
+#: src/ui/sun_rows.vala:110
+msgid "polar day"
+msgstr "dzień polarny"
+
+#: src/ui/sun_rows.vala:115
+msgid "polar night"
+msgstr "noc polarna"
+
+#: src/ui/zone_entry.vala:10
+msgid "Type a city or a zone and press Enter"
+msgstr "Wpisz miasto lub strefę i naciśnij Enter"
+
+#: src/ui/zone_entry.vala:31
+msgid "City or zone, e.g. Tokyo"
+msgstr "Miasto lub strefa, np. Tokyo"
+
+#: src/ui/zone_entry.vala:68
+msgid "Type a city or a zone"
+msgstr "Wpisz miasto lub strefę"
+
+#: src/ui/zone_entry.vala:69
+#, c-format
+msgid "No single zone matches \"%s\"; pick one from the list"
+msgstr "Żadna strefa nie pasuje jednoznacznie do „%s”; wybierz z listy"

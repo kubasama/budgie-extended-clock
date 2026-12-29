@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-/* The desktop clock's page in Budgie Desktop Settings → Raven. Every control
- * is bound to a Config (or MonitorConfig) property both ways. */
+/* The widget's page in Budgie Desktop Settings → Raven. Every control is
+ * bound to a Config (or MonitorConfig) property both ways.
+ *
+ *   General    where to show it, location, and what both places share
+ *   Clock      what the desktop clock shows
+ *   Look       its fonts and colours
+ *   Monitors   which screens, and where on them
+ *
+ * The last three only matter for the desktop clock, and grey out without it. */
 
 namespace ExtendedClock {
 
@@ -30,10 +37,15 @@ namespace ExtendedClock {
             var stack = new Gtk.Stack ();
             stack.transition_type = Gtk.StackTransitionType.CROSSFADE;
             stack.vhomogeneous = false;
-            stack.add_titled (PrefsGrid.scrolled (build_clock_page ()), "clock", "Clock");
-            stack.add_titled (PrefsGrid.scrolled (build_sun_page ()), "sun", "Sun");
-            stack.add_titled (PrefsGrid.scrolled (build_look_page ()), "look", "Look");
-            stack.add_titled (PrefsGrid.scrolled (build_monitor_page ()), "monitors", "Monitors");
+            stack.add_titled (PrefsGrid.scrolled (build_general_page ()), "general", _("General"));
+            var clock = build_clock_page ();
+            var look = build_look_page ();
+            var monitors = build_monitor_page ();
+            foreach (var page in new Gtk.Widget[] { clock, look, monitors })
+                cfg.bind_property ("show-on-desktop", page, "sensitive", BindingFlags.SYNC_CREATE);
+            stack.add_titled (PrefsGrid.scrolled (clock), "clock", _("Clock"));
+            stack.add_titled (PrefsGrid.scrolled (look), "look", _("Look"));
+            stack.add_titled (PrefsGrid.scrolled (monitors), "monitors", _("Monitors"));
 
             var switcher = new Gtk.StackSwitcher ();
             switcher.stack = stack;
@@ -67,56 +79,65 @@ namespace ExtendedClock {
 
         /* ---- pages ---- */
 
-        private Gtk.Widget build_clock_page () {
+        private Gtk.Widget build_general_page () {
             var g = new PrefsGrid (cfg);
-            g.section ("Time");
-            g.switch_row ("24-hour clock", "use-24h");
-            g.switch_row ("Show seconds", "show-seconds");
-            g.section ("Date");
-            g.switch_row ("Show date", "show-date");
-            var fmt = g.entry_row ("Format", "date-format",
-                "strftime codes: %A weekday, %a short weekday, %-d day, %B month, %b short month, %Y year");
-            cfg.bind_property ("show-date", fmt, "sensitive", BindingFlags.SYNC_CREATE);
+            g.switch_row (_("Show in Raven"), "show-in-raven");
+            g.switch_row (_("Show on the desktop"), "show-on-desktop");
+            g.switch_row (_("24-hour clock"), "use-24h");
+
+            g.section (_("Location"));
+            g.location_rows ();
+
+            g.section (_("Sun times"));
+            g.twilight_row (_("Dawn / dusk"), "twilight", IconKind.DAWN);
+            g.switch_row (_("Golden hour (ends / starts)"), "show-golden-hour", IconKind.GOLDEN);
+            g.switch_row (_("Day length"), "show-day-length", IconKind.DAY_LENGTH);
+            g.hint (_("Morning on the left, evening on the right. Civil dusk is when it's really dark enough for lights; astronomical is full night."));
+
+            g.section (_("In Raven"));
+            var graph = new PrefsGrid (cfg);
+            graph.margin = 0;
+            graph.switch_row (_("Sun graph"), "raven-show-graph");
+            var hours = graph.graph_hours_row ("raven-graph-hours");
+            cfg.bind_property ("raven-show-graph", hours, "sensitive", BindingFlags.SYNC_CREATE);
+            cfg.bind_property ("show-in-raven", graph, "sensitive", BindingFlags.SYNC_CREATE);
+            g.wide (graph);
             return g;
         }
 
-        private Gtk.Widget build_sun_page () {
-            /* none of this depends on show-sun: the Raven widget uses it
-             * even when the desktop clock shows no sun rows */
+        private Gtk.Widget build_clock_page () {
             var g = new PrefsGrid (cfg);
-
-            g.section ("Location");
-            g.location_rows ();
-
-            g.section ("Sunrise / sunset");
-            g.switch_row ("Show on the desktop", "show-sun", IconKind.SUN);
-
-            g.section ("Extra rows");
-            g.twilight_row ("Dawn / dusk", "twilight", IconKind.DAWN);
-            g.switch_row ("Golden hour (ends / starts)", "show-golden-hour", IconKind.GOLDEN);
-            g.switch_row ("Day length", "show-day-length", IconKind.DAY_LENGTH);
-            g.hint ("Morning on the left, evening on the right. Civil dusk is when it's really " +
-                    "dark enough for lights; astronomical is full night.");
+            g.section (_("Time"));
+            g.switch_row (_("Show seconds"), "show-seconds");
+            g.section (_("Date"));
+            g.switch_row (_("Show date"), "show-date");
+            /* xgettext:no-c-format */
+            var tip = _("strftime codes: %A weekday, %a short weekday, %-d day, %B month, %b short month, %Y year");
+            var fmt = g.entry_row (_("Format"), "date-format", tip);
+            cfg.bind_property ("show-date", fmt, "sensitive", BindingFlags.SYNC_CREATE);
+            /* Translators: the star, not Sunday */
+            g.section (_("Sun"));
+            g.switch_row (_("Show sun times"), "show-sun", IconKind.SUN);
             return g;
         }
 
         private Gtk.Widget build_look_page () {
             var g = new PrefsGrid (cfg);
-            g.section ("Time");
-            g.font_row ("Font", "time-font");
-            g.color_row ("Colour", "time-color");
-            g.section ("Date and sun rows");
-            g.font_row ("Font", "date-font");
-            g.color_row ("Colour", "date-color");
-            g.section ("Effects");
-            g.switch_row ("Drop shadow", "shadow");
+            g.section (_("Time"));
+            g.font_row (_("Font"), "time-font");
+            g.color_row (_("Colour"), "time-color");
+            g.section (_("Date and sun rows"));
+            g.font_row (_("Font"), "date-font");
+            g.color_row (_("Colour"), "date-color");
+            g.section (_("Effects"));
+            g.switch_row (_("Drop shadow"), "shadow");
             return g;
         }
 
         private Gtk.Widget build_monitor_page () {
             var outer = new Gtk.Box (Gtk.Orientation.VERTICAL, 10);
             outer.margin = 10;
-            outer.pack_start (PrefsGrid.text ("Tick the screens to show the clock on. Select one to place it."), false, false, 0);
+            outer.pack_start (PrefsGrid.text (_("Tick the screens to show the clock on. Select one to place it.")), false, false, 0);
 
             mon_list = new Gtk.ListBox ();
             mon_list.selection_mode = Gtk.SelectionMode.SINGLE;
@@ -131,8 +152,7 @@ namespace ExtendedClock {
             var pframe = new Gtk.Frame (null);
             pframe.add (preview);
             outer.pack_start (pframe, false, false, 0);
-            outer.pack_start (PrefsGrid.text ("Drag the clock, or click where it should go. The dashed thirds " +
-                                    "decide which corner or edge it sticks to.", true), false, false, 0);
+            outer.pack_start (PrefsGrid.text (_("Drag the clock, or click where it should go. The dashed thirds decide which corner or edge it sticks to."), true), false, false, 0);
 
             /* bound to the selected monitor in select_monitor (), not here */
             var og = new PrefsGrid (cfg);
@@ -142,18 +162,18 @@ namespace ExtendedClock {
             sp_off_x = new Gtk.SpinButton.with_range (0, 4000, 1);
             sp_off_y = new Gtk.SpinButton.with_range (0, 4000, 1);
             sp_scale = new Gtk.SpinButton.with_range (25, 500, 5);
-            og.row ("From the side (px)", sp_off_x);
-            og.row ("From top/bottom (px)", sp_off_y);
-            og.row ("Size (%)", sp_scale);
-            var all_btn = new Gtk.Button.with_label ("Use on all monitors");
-            all_btn.tooltip_text = "Copy this position and size to every other monitor";
+            og.row (_("From the side (px)"), sp_off_x);
+            og.row (_("From top/bottom (px)"), sp_off_y);
+            og.row (_("Size (%)"), sp_scale);
+            var all_btn = new Gtk.Button.with_label (_("Use on all monitors"));
+            all_btn.tooltip_text = _("Copy this position and size to every other monitor");
             all_btn.halign = Gtk.Align.START;
             all_btn.clicked.connect (() => {
                 if (current == null) return;
                 cfg.monitors.foreach ((id, mc) => { if (mc != current) mc.copy_position_from (current); });
             });
             og.wide (all_btn);
-            og.switch_row ("Show on newly connected monitors", "show-on-new-monitors");
+            og.switch_row (_("Show on newly connected monitors"), "show-on-new-monitors");
             outer.pack_start (og, false, false, 0);
             return outer;
         }
@@ -184,7 +204,7 @@ namespace ExtendedClock {
                 var label = new Gtk.Label (null);
                 label.set_markup ("%s  <span alpha=\"60%%\">%s</span>".printf (
                     Markup.escape_text (id),
-                    entry != null ? Markup.escape_text (entry.describe ()) : "not connected"));
+                    entry != null ? Markup.escape_text (entry.describe ()) : _("not connected")));
                 label.xalign = 0;
                 label.ellipsize = Pango.EllipsizeMode.MIDDLE;
 

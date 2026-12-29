@@ -37,7 +37,7 @@ namespace ExtendedClock {
         public bool repeats () { return !is_timer () && days != 0; }
 
         /* its label, or what it is */
-        public string title () { return label != "" ? label : (is_timer () ? "Timer" : "Alarm"); }
+        public string title () { return label != "" ? label : (is_timer () ? _("Timer") : _("Alarm")); }
 
         public static Alarm new_timer (int seconds, string label) {
             var a = new Alarm ();
@@ -69,10 +69,10 @@ namespace ExtendedClock {
 
         public static string days_text (int days) {
             switch (days) {
-            case 0:         return "Once";
-            case EVERY_DAY: return "Every day";
-            case WEEKDAYS:  return "Weekdays";
-            case WEEKEND:   return "Weekends";
+            case 0:         return _("Once");
+            case EVERY_DAY: return _("Every day");
+            case WEEKDAYS:  return _("Weekdays");
+            case WEEKEND:   return _("Weekends");
             }
             string[] names = {};
             for (int i = 0; i < 7; i++)

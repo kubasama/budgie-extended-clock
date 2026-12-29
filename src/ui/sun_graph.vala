@@ -3,7 +3,8 @@
 /* The sun over the hours around now. The strip is shaded by how high the sun
  * is (night, astronomical/nautical/civil twilight, golden hour, day) with its
  * path drawn over it and the horizon dashed. "Now" stays in the middle; the
- * day slides past it. Hour marks along the bottom. */
+ * day slides past it. Hour marks along the bottom. In the applet's menu and
+ * in Raven, each with its own number of hours. */
 
 namespace ExtendedClock {
 
@@ -11,6 +12,9 @@ namespace ExtendedClock {
         private Config cfg;
         private Gtk.DrawingArea area;
         private Gtk.Label hint;
+
+        /* hours from edge to edge */
+        public int hours { get; set; default = 24; }
 
         /* altitude (degrees) → colour, blended between neighbours */
         private struct Stop { double alt; double r; double g; double b; }
@@ -34,9 +38,12 @@ namespace ExtendedClock {
         private double alt_min = -30;
         private double alt_max = 70;
 
-        public SunGraph () {
+        /* hours_prop: the Config property with the hours to show;
+         * no_place: what to say while no location is set */
+        public SunGraph (string hours_prop, string no_place) {
             Object (orientation: Gtk.Orientation.VERTICAL, spacing: 0);
             cfg = Config.get_default ();
+            cfg.bind_property (hours_prop, this, "hours", BindingFlags.SYNC_CREATE);
 
             area = new Gtk.DrawingArea ();
             area.set_size_request (-1, HEIGHT + TICKS);
@@ -45,7 +52,7 @@ namespace ExtendedClock {
             area.query_tooltip.connect (on_tooltip);
             pack_start (area, false, false, 0);
 
-            hint = Ui.placeholder ("Set your location in the Extended Clock applet settings to see the sun graph", 12);
+            hint = Ui.placeholder (no_place, 12);
             hint.no_show_all = true;
             pack_start (hint, false, false, 0);
 
@@ -78,7 +85,7 @@ namespace ExtendedClock {
             r = last.r; g = last.g; b = last.b;
         }
 
-        private double span_seconds () { return cfg.graph_hours.clamp (6, 72) * 3600.0; }
+        private double span_seconds () { return hours.clamp (6, 72) * 3600.0; }
 
         /* x pixel → unix time, now in the middle */
         private int64 time_at (double x, int w, int64 now) {
@@ -163,7 +170,7 @@ namespace ExtendedClock {
 
             /* hour marks under the strip, every 3 h (6 h when wide spans) */
             var fg = area.get_style_context ().get_color (area.get_state_flags ());
-            int step_h = cfg.graph_hours > 30 ? 6 : 3;
+            int step_h = hours > 30 ? 6 : 3;
             int64 first = time_at (0, w, now);
             var local_first = new DateTime.from_unix_local (first);
             /* round up to the next whole step in local time */
@@ -195,7 +202,8 @@ namespace ExtendedClock {
             int64 t = time_at (x, w, new DateTime.now_utc ().to_unix ());
             double alt = Sun.altitude (t, cfg.latitude, cfg.longitude);
             var local = new DateTime.from_unix_local (t);
-            tip.set_text ("%s %s · %s (sun %+.0f°)".printf (local.format ("%a") ?? "",
+            /* Translators: weekday, time, what the sky is doing, the sun's height */
+            tip.set_text (_("%s %s · %s (sun %+.0f°)").printf (local.format ("%a") ?? "",
                           Fmt.time (local, cfg.use_24h), Sun.phase (alt), alt));
             return true;
         }

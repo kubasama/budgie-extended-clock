@@ -1,7 +1,7 @@
 [Plugin]
 Module=io.github.BudgieExtendedClock.so
 Name=Extended Clock
-Description=A clock on your desktop with sunrise, sunset, dawn, dusk, golden hour and day length
+Description=Sun times and a sun graph in Raven, and a clock on your desktop
 Authors=kubasama
 Icon=budgie-extended-clock-symbolic
 Version=@VERSION@

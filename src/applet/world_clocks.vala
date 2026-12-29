@@ -78,7 +78,7 @@ namespace ExtendedClock {
                 var tz = line.clock.time_zone ();
                 if (tz == null) {
                     line.time.label = "—";
-                    line.sub.label = "Unknown zone";
+                    line.sub.label = _("Unknown zone");
                     continue;
                 }
                 var there = now.to_timezone (tz);
@@ -87,7 +87,7 @@ namespace ExtendedClock {
                 var d_here = new DateTime.utc (now.get_year (), now.get_month (), now.get_day_of_month (), 0, 0, 0);
                 var d_there = new DateTime.utc (there.get_year (), there.get_month (), there.get_day_of_month (), 0, 0, 0);
                 int days = (int) (d_there.difference (d_here) / TimeSpan.DAY);
-                string day = days == 0 ? "Today" : (days > 0 ? "Tomorrow" : "Yesterday");
+                string day = days == 0 ? _("Today") : (days > 0 ? _("Tomorrow") : _("Yesterday"));
                 line.sub.label = "%s · %s".printf (day, line.clock.offset_text (now));
             }
         }
