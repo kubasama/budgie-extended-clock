@@ -2,10 +2,10 @@
 # below:  curl -sL <url> | sha256sum
 # (packaging/make-eopkg.sh builds from the local folder instead.)
 name       : budgie-extended-clock
-version    : 2.5.4
-release    : 1
+version    : 2.6.0
+release    : 2
 source     :
-    - https://github.com/kubasama/budgie-extended-clock/archive/refs/tags/v2.5.4.tar.gz : c67bf811d10cc55be3126c1add50fef688ce5a7cee5d8a402b7cc5c47b66f772
+    - https://github.com/kubasama/budgie-extended-clock/archive/refs/tags/v2.6.0.tar.gz : 8f51e2f9dc35815a16769e25eea77c8163a28ab4d7438c10e8c1a059d9ddba6d
 homepage   : https://github.com/kubasama/budgie-extended-clock
 license    : GPL-2.0-or-later
 component  : desktop.budgie
